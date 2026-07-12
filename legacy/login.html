@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Taimoor Lace</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="login-page">
+    <aside class="login-brand-panel">
+      <h1>TAIMOOR</h1>
+      <span>LACE POS</span>
+      <p>Fabric lace point of sale — sold by the meter, cash only.</p>
+    </aside>
+    <div class="login-panel-wrap">
+      <div class="login-box">
+        <div class="login-brand">
+          <h1>TAIMOOR</h1>
+          <p class="gold">Lace POS</p>
+        </div>
+        <form id="login-form">
+          <div class="field">
+            <label for="cashier">Cashier</label>
+            <select id="cashier">
+              <option>Admin — Taimoor</option>
+              <option>Sara Ahmed</option>
+              <option>Ali Khan</option>
+            </select>
+          </div>
+          <label>PIN Code</label>
+          <div class="pin-row">
+            <input type="password" maxlength="1" inputmode="numeric" required aria-label="Digit 1">
+            <input type="password" maxlength="1" inputmode="numeric" required aria-label="Digit 2">
+            <input type="password" maxlength="1" inputmode="numeric" required aria-label="Digit 3">
+            <input type="password" maxlength="1" inputmode="numeric" required aria-label="Digit 4">
+          </div>
+          <button type="submit" class="btn btn-blue btn-block btn-lg">Start Selling</button>
+        </form>
+        <p class="muted center mt-2" style="font-size:0.8125rem">Any 4-digit PIN · goes straight to checkout</p>
+      </div>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>

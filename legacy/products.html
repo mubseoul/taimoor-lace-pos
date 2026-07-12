@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — Taimoor Lace</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="products">
+  <div class="app">
+    <div id="sidebar-slot"></div>
+
+
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <h1>Products</h1>
+        <div class="topbar-right">
+          <span class="clock" id="clock"></span>
+          <div class="user-chip"><div class="avatar">TA</div><span>Taimoor</span></div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-head">
+          <h1>Product Catalog</h1>
+          <button type="button" class="btn btn-blue" data-wizard>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Product
+          </button>
+        </div>
+
+        <p class="muted" style="margin:-1rem 0 1.25rem">3 levels: Main product → Color → SKU (width). Sold by the meter.</p>
+
+        <div class="chips" id="product-filters"></div>
+        <div id="catalog-tree"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Product Wizard -->
+  <div class="modal-bg" id="wizard-modal" aria-hidden="true">
+    <div class="modal wide" role="dialog">
+      <div class="modal-head">
+        <div><h2>Add Product</h2><p class="muted" id="wizard-sub" style="margin:0.25rem 0 0;font-size:0.875rem">Step 1: Category</p></div>
+        <button class="btn btn-ghost" data-close="wizard-modal">×</button>
+      </div>
+      <div class="wizard-bar" id="wizard-bar"></div>
+      <div class="modal-body" id="wizard-body"></div>
+      <div class="modal-foot" style="justify-content:space-between">
+        <button type="button" class="btn btn-outline" id="wizard-back">← Back</button>
+        <button type="button" class="btn btn-blue" id="wizard-next">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

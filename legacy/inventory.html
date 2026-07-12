@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory — Taimoor Lace</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="inventory">
+  <div class="app">
+    <div id="sidebar-slot"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <h1>Inventory</h1>
+        <div class="topbar-right"><span class="clock" id="clock"></span><div class="user-chip"><div class="avatar">TA</div><span>Taimoor</span></div></div>
+      </header>
+      <main class="content">
+        <div class="page-head"><h1>Stock Levels</h1><button type="button" class="btn btn-blue btn-sm" onclick="toast('Stock adjusted (demo)')">Adjust Stock</button></div>
+        <div class="card">
+          <div class="card-body" style="padding:0">
+            <div class="table-wrap"><table>
+              <thead><tr><th>SKU</th><th>Product</th><th>Width</th><th>On Hand</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr><td>GL-WF-15</td><td>Guipure Floral — White</td><td>15 cm</td><td>124.5 m</td><td><span class="badge badge-ok">In Stock</span></td><td><button class="btn btn-outline btn-sm" onclick="toast('Adjusted +5m')">+ Adjust</button></td></tr>
+                <tr><td>CH-BP-12</td><td>Chantilly Rose — Blush</td><td>12 cm</td><td>5.2 m</td><td><span class="badge badge-low">Low</span></td><td><button class="btn btn-outline btn-sm" onclick="toast('Adjusted +10m')">+ Adjust</button></td></tr>
+                <tr><td>EM-IS-20</td><td>Embroidery Scroll — Ivory</td><td>20 cm</td><td>8.5 m</td><td><span class="badge badge-low">Low</span></td><td><button class="btn btn-outline btn-sm" onclick="toast('Adjusted +20m')">+ Adjust</button></td></tr>
+                <tr><td>CD-BG-10</td><td>Cord Lace — Burgundy</td><td>10 cm</td><td>210.0 m</td><td><span class="badge badge-ok">In Stock</span></td><td><button class="btn btn-outline btn-sm" onclick="toast('Adjusted -2m')">+ Adjust</button></td></tr>
+                <tr><td>BD-GT-08</td><td>Border Trim — Gold</td><td>8 cm</td><td>67.8 m</td><td><span class="badge badge-ok">In Stock</span></td><td><button class="btn btn-outline btn-sm" onclick="toast('Adjusted +3m')">+ Adjust</button></td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/layout.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
