@@ -46,7 +46,7 @@ class ReportsService
         $sales = Sale::query()
             ->whereBetween('created_at', [$from, $to]);
 
-        $revenue = (int) (clone $sales)->sum('total');
+        $revenue = (int) (clone $sales)->sum(DB::raw('total - refunded_amount'));
         $orders = (int) (clone $sales)->count();
         $profit = (int) round($revenue * 0.37);
 
@@ -191,11 +191,12 @@ class ReportsService
         $from ??= now()->startOfWeek();
         $to ??= now()->endOfDay();
 
-        $sales = Sale::query()->whereBetween('created_at', [$from, $to])->get(['total', 'customer_phone']);
-        $total = max(1, (int) $sales->sum('total'));
+        $sales = Sale::query()->whereBetween('created_at', [$from, $to])->get(['total', 'refunded_amount', 'customer_phone']);
+        $net = fn ($sale) => max(0, (int) $sale->total - (int) $sale->refunded_amount);
+        $total = max(1, (int) $sales->sum($net));
 
-        $whatsapp = (int) $sales->filter(fn ($sale) => filled($sale->customer_phone))->sum('total');
-        $inStore = (int) $sales->sum('total') - $whatsapp;
+        $whatsapp = (int) $sales->filter(fn ($sale) => filled($sale->customer_phone))->sum($net);
+        $inStore = (int) $sales->sum($net) - $whatsapp;
         $online = 0;
 
         $channels = [

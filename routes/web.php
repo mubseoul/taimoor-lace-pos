@@ -12,6 +12,7 @@ use App\Http\Controllers\SyncController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ShopController::class, 'index'])->name('shop');
+Route::get('/product/{product}/{variation}', [ShopController::class, 'show'])->name('shop.product');
 Route::redirect('/shop', '/');
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -38,4 +39,5 @@ Route::middleware('pos.auth')->group(function () {
     Route::get('/api/settings', [SettingsController::class, 'show'])->name('api.settings.show');
     Route::put('/api/settings', [SettingsController::class, 'update'])->name('api.settings.update');
     Route::get('/api/sales/{sale}', [SaleController::class, 'show'])->name('api.sales.show');
+    Route::post('/api/sales/{sale}/refund', [SaleController::class, 'refund'])->name('api.sales.refund');
 });

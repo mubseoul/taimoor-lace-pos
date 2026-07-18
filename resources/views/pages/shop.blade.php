@@ -3,16 +3,6 @@
 @section('title', 'All Products — ' . $settings->shop_name)
 
 @section('content')
-<section class="store-hero" id="about">
-  <div class="store-hero-copy">
-    <h1>All Products</h1>
-    <p>Explore our complete collection of premium lace fabrics.</p>
-  </div>
-  <div class="store-hero-media">
-    <img src="{{ asset('images/samples/chantilly-blush.jpg') }}" alt="Premium lace fabric">
-  </div>
-</section>
-
 <section class="store-catalog" id="catalog">
   <aside class="store-filters">
     <div class="store-filters-head">
@@ -141,14 +131,14 @@
     @if($products->count())
       <div class="store-grid" id="store-product-grid">
         @foreach($products as $product)
-          <article class="store-product">
+          <a href="{{ route('shop.product', [$product['product_slug'], $product['variation_slug']]) }}" class="store-product store-product-link">
             <div class="store-product-media">
               @if($product['image'])
                 <img src="{{ $product['image'] }}" alt="{{ $product['name'] }}" loading="lazy">
               @else
                 <div class="store-product-fallback" style="background: linear-gradient(135deg, {{ $product['color'] }}, color-mix(in srgb, {{ $product['color'] }} 60%, #0F172A))"></div>
               @endif
-              <button type="button" class="store-wishlist" aria-label="Add to wishlist">
+              <button type="button" class="store-wishlist" aria-label="Add to wishlist" onclick="event.preventDefault(); event.stopPropagation(); this.classList.toggle('active');">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
               </button>
             </div>
@@ -162,7 +152,7 @@
                 </span>
               </div>
             </div>
-          </article>
+          </a>
         @endforeach
       </div>
 

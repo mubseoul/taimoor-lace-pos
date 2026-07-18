@@ -84,6 +84,23 @@ return [
             ]) : [],
         ],
 
+        // Read-only connection to PRODUCTION, used by `php artisan db:pull`.
+        // Credentials come from PROD_DB_* in .env (never written to).
+        'prod' => [
+            'driver' => 'mysql',
+            'host' => env('PROD_DB_HOST', '82.25.83.52'),
+            'port' => env('PROD_DB_PORT', '3306'),
+            'database' => env('PROD_DB_DATABASE'),
+            'username' => env('PROD_DB_USERNAME'),
+            'password' => env('PROD_DB_PASSWORD'),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => false,
+            'engine' => null,
+        ],
+
         'pgsql' => [
             'driver' => 'pgsql',
             'url' => env('DB_URL'),

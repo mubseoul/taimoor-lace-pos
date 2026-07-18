@@ -59,4 +59,18 @@ class ShopController extends Controller
             'filteredTotal' => $total,
         ]);
     }
+
+    public function show(string $product, string $variation): View
+    {
+        $settings = ShopSetting::current();
+        $item = $this->catalog->find($product, $variation);
+
+        abort_if(! $item, 404);
+
+        return view('pages.shop-product', [
+            'settings' => $settings,
+            'product' => $item,
+            'related' => $this->catalog->related($product, $variation),
+        ]);
+    }
 }

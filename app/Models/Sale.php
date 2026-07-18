@@ -23,12 +23,17 @@ class Sale extends Model
         'total',
         'cash_received',
         'payment_method',
+        'status',
+        'refunded_amount',
+        'refunded_at',
+        'refund_note',
     ];
 
     protected function casts(): array
     {
         return [
             'meters' => 'decimal:1',
+            'refunded_at' => 'datetime',
         ];
     }
 
@@ -45,5 +50,15 @@ class Sale extends Model
     public function items(): HasMany
     {
         return $this->hasMany(SaleItem::class);
+    }
+
+    public function netTotal(): int
+    {
+        return max(0, (int) $this->total - (int) $this->refunded_amount);
+    }
+
+    public function isRefundable(): bool
+    {
+        return $this->status !== 'refunded';
     }
 }

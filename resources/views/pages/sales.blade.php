@@ -36,7 +36,12 @@
   <div class="stat">
     <div class="stat-label">Revenue</div>
     <div class="stat-value">Rs {{ number_format($summary['revenue']) }}</div>
-    <div class="stat-delta">Total collected</div>
+    <div class="stat-delta">
+      Net after refunds
+      @if ($summary['refunded'] > 0)
+        · Rs {{ number_format($summary['refunded']) }} refunded
+      @endif
+    </div>
   </div>
   <div class="stat">
     <div class="stat-label">Meters</div>
@@ -57,6 +62,7 @@
             <th>Items</th>
             <th>Meters</th>
             <th>Total</th>
+            <th>Status</th>
             <th>Payment</th>
             <th></th>
           </tr>
@@ -81,7 +87,17 @@
               </td>
               <td>{{ $sale->items_count }}</td>
               <td>{{ number_format($sale->meters, 1) }} m</td>
-              <td><strong>Rs {{ number_format($sale->total) }}</strong></td>
+              <td><strong>Rs {{ number_format($sale->netTotal()) }}</strong></td>
+              <td>
+                @php $status = $sale->status ?? 'completed'; @endphp
+                @if ($status === 'refunded')
+                  <span class="badge badge-low">Refunded</span>
+                @elseif ($status === 'partial_refund')
+                  <span class="badge badge-warn">Partial refund</span>
+                @else
+                  <span class="badge badge-ok">Completed</span>
+                @endif
+              </td>
               <td><span class="badge badge-neutral">{{ $sale->payment_method }}</span></td>
               <td>
                 <button type="button" class="btn btn-ghost btn-sm view-sale-btn" data-sale-id="{{ $sale->id }}">View</button>
@@ -89,7 +105,7 @@
             </tr>
           @empty
             <tr>
-              <td colspan="8" class="sales-empty muted">No sales match your filters.</td>
+              <td colspan="9" class="sales-empty muted">No sales match your filters.</td>
             </tr>
           @endforelse
         </tbody>
@@ -187,6 +203,7 @@
     <div class="modal-body" id="sale-detail-body">
       <p class="muted">Loading…</p>
     </div>
+    <div class="modal-foot sale-detail-foot" id="sale-detail-foot" hidden></div>
   </div>
 </div>
 @endpush

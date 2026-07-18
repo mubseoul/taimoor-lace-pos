@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Sale;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 
 class SaleHistoryService
 {
@@ -16,7 +17,8 @@ class SaleHistoryService
         return [
             'summary' => [
                 'count' => (clone $query)->count(),
-                'revenue' => (int) (clone $query)->sum('total'),
+                'revenue' => (int) (clone $query)->sum(DB::raw('total - refunded_amount')),
+                'refunded' => (int) (clone $query)->sum('refunded_amount'),
                 'meters' => (float) (clone $query)->sum('meters'),
             ],
             'sales' => (clone $query)

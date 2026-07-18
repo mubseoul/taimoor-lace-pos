@@ -64,7 +64,7 @@ class DashboardService
         $query = Sale::query()->whereDate('created_at', $day);
 
         return [
-            'sales' => (int) (clone $query)->sum('total'),
+            'sales' => (int) (clone $query)->sum(DB::raw('total - refunded_amount')),
             'orders' => (int) (clone $query)->count(),
             'meters' => (float) (clone $query)->sum('meters'),
         ];
@@ -102,7 +102,7 @@ class DashboardService
             ->select(DB::raw('DATE(created_at) as day'), DB::raw(match ($field) {
                 'orders' => 'COUNT(*) as value',
                 'meters' => 'SUM(meters) as value',
-                default => 'SUM(total) as value',
+                default => 'SUM(total - refunded_amount) as value',
             }))
             ->groupBy('day')
             ->orderBy('day')
@@ -129,11 +129,11 @@ class DashboardService
     {
         $rows = Sale::query()
             ->whereDate('created_at', $day)
-            ->get(['total', 'created_at']);
+            ->get(['total', 'refunded_amount', 'created_at']);
 
         $hourly = array_fill(0, 24, 0);
         foreach ($rows as $sale) {
-            $hourly[(int) $sale->created_at->format('G')] += (int) $sale->total;
+            $hourly[(int) $sale->created_at->format('G')] += max(0, (int) $sale->total - (int) $sale->refunded_amount);
         }
 
         $points = [];

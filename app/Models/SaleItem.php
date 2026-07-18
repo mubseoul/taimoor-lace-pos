@@ -15,12 +15,14 @@ class SaleItem extends Model
         'qty',
         'unit_price',
         'line_total',
+        'refunded_qty',
     ];
 
     protected function casts(): array
     {
         return [
             'qty' => 'decimal:1',
+            'refunded_qty' => 'decimal:1',
         ];
     }
 

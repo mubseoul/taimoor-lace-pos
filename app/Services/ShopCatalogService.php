@@ -170,4 +170,80 @@ class ShopCatalogService
 
         return '';
     }
+
+    /** @return array<string, mixed>|null */
+    public function find(string $productSlug, string $variationSlug): ?array
+    {
+        $product = Product::query()
+            ->with(['category', 'variations.skus'])
+            ->where('slug', $productSlug)
+            ->first();
+
+        if (! $product) {
+            return null;
+        }
+
+        $variation = $product->variations->firstWhere('slug', $variationSlug);
+        if (! $variation) {
+            return null;
+        }
+
+        $skus = $variation->skus->map(fn ($sku) => [
+            'code' => $sku->code,
+            'width' => $sku->width,
+            'pattern' => $sku->pattern,
+            'price' => (int) $sku->price,
+            'stock' => (float) $sku->stock,
+            'in_stock' => (float) $sku->stock > 0,
+        ])->values()->all();
+
+        $prices = array_column($skus, 'price');
+        $stock = round(array_sum(array_column($skus, 'stock')), 1);
+
+        $siblings = $product->variations->map(fn ($v) => [
+            'slug' => $v->slug,
+            'label' => $v->label,
+            'color' => $v->color ?: $product->swatch_color,
+            'url' => route('shop.product', [$product->slug, $v->slug]),
+            'active' => $v->slug === $variationSlug,
+        ])->values()->all();
+
+        return [
+            'id' => "{$product->slug}-{$variation->slug}",
+            'product_slug' => $product->slug,
+            'variation_slug' => $variation->slug,
+            'name' => "{$product->name} — {$variation->label}",
+            'product_name' => $product->name,
+            'variation_label' => $variation->label,
+            'category' => $product->category->name,
+            'color' => $variation->color ?: $product->swatch_color,
+            'price' => count($prices) ? min($prices) : 0,
+            'max_price' => count($prices) ? max($prices) : 0,
+            'stock' => $stock,
+            'in_stock' => $stock > 0,
+            'image' => $this->imageFor($variation->slug, $variation->color ?: $product->swatch_color),
+            'skus' => $skus,
+            'variations' => $siblings,
+        ];
+    }
+
+    /** @return array<int, array<string, mixed>> */
+    public function related(string $productSlug, string $variationSlug, int $limit = 4): array
+    {
+        $cards = $this->cards();
+        $current = collect($cards)->first(
+            fn ($card) => $card['product_slug'] === $productSlug && $card['variation_slug'] === $variationSlug
+        );
+
+        if (! $current) {
+            return array_slice($cards, 0, $limit);
+        }
+
+        return collect($cards)
+            ->filter(fn ($card) => ! ($card['product_slug'] === $productSlug && $card['variation_slug'] === $variationSlug))
+            ->sortByDesc(fn ($card) => ($card['category'] === $current['category'] ? 1 : 0))
+            ->take($limit)
+            ->values()
+            ->all();
+    }
 }

@@ -36,7 +36,6 @@
         @endif
         <button type="submit" class="btn btn-blue btn-block btn-lg">Start Selling</button>
       </form>
-      <p class="muted center mt-2" style="font-size:0.8125rem">Demo PINs: Taimoor 1234 · Sara 5678 · Ali 9999</p>
       <p class="center mt-2"><a href="{{ route('shop') }}" class="muted" style="font-size:0.8125rem">← Back to catalog</a></p>
     </div>
   </div>

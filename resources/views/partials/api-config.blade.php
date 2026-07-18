@@ -7,6 +7,7 @@
     settingsUpdate: @json(route('api.settings.update')),
     inventoryAdjust: @json(url('/api/inventory/skus')),
     salesShow: @json(url('/api/sales')),
+    salesRefund: @json(url('/api/sales')),
   };
   window.TAIMOOR_SETTINGS = @json($shopSettings ?? null);
 </script>
